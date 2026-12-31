@@ -12,8 +12,10 @@ if not a.url.startswith(("https://", "http://")): sys.exit("give a web address")
 c = Chrome(a.width, a.height, a.scale, files=False)
 try:
     c.go(a.url, a.wait)
-    r = c.js("""(async (sel, marks) => { const e = sel ? document.querySelector(sel) : document.documentElement; if (!e) return null; for (const n of document.querySelectorAll('body *')) if (/fixed|sticky/.test(getComputedStyle(n).position) && !n.contains(e) && !e.contains(n)) n.style.visibility = 'hidden';
-      if (sel) { e.style.scrollMarginTop = '12px'; e.scrollIntoView({block: 'start', behavior: 'instant'}); } await new Promise(z => setTimeout(z, 900));
+    r = c.js("""(async (sel, marks) => { const e = sel ? document.querySelector(sel) : document.documentElement; if (!e) return null; if (sel) { e.style.scrollMarginTop = '12px'; e.scrollIntoView({block: 'start', behavior: 'instant'}); } await new Promise(z => setTimeout(z, 900));
+      // floating bars and buttons would sit on top of the text
+      for (const n of document.querySelectorAll('body *')) if (/fixed|sticky/.test(getComputedStyle(n).position) && !n.contains(e) && !e.contains(n)) n.style.setProperty('opacity', '0', 'important');
+      await new Promise(z => setTimeout(z, 400));
       const b = sel ? e.getBoundingClientRect() : {x: 0, y: 0, width: innerWidth, height: innerHeight}, w = document.createTreeWalker(e, 4), nodes = []; let all = ''; while (w.nextNode()) { nodes.push([w.currentNode, all.length]); all += w.currentNode.data; }
       const spot = i => { let k = nodes.length - 1; while (k && nodes[k][1] > i) k--; return [nodes[k][0], i - nodes[k][1]]; };
       return {box: [b.x, b.y, b.width, b.height], marks: marks.map(m => { const i = all.indexOf(m); if (i < 0) return null; const g = document.createRange(), p = spot(i), q = spot(i + m.length - 1); g.setStart(...p); g.setEnd(q[0], q[1] + 1);
