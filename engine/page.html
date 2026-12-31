@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Reel;src:url(fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Reel;src:url(fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+body{margin:0;overflow:hidden}canvas{display:block}
+</style><canvas id="c"></canvas>
+<script src="engine.js"></script>
+<script>
+// page.html?/absolute/path/of/project  loads caps.js and reel.js from the project
+const PROJECT = 'file://' + location.search.slice(1);
+for (const f of ['caps.js', 'reel.js']) document.write(`<script src="${PROJECT}/${f}" onerror="ERR.push('missing ${f}')"><\/script>`);
+</script>

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: edits-arabic-recording
+expected_outcome: |
+  A finished 1080x1920 reel with the spoiled line removed, Arabic captions, animated scenes and a cover.
+  Make files/recording.wav first with: sh examples/demo/make-recording.sh, then copy recording.wav there.
+context:
+  scaffold_script: place-files.sh
